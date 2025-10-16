@@ -24,3 +24,10 @@ research_task = Task(
     agent=researcher,
     async_execution=False
 )
+
+analyze_task = Task(
+    description="Take the research output, verify each item by checking 2+ sources, and summarize key takeaways and reliability.",
+    expected_output="A verified summary with key takeaways, pros/cons, and full references/links from research",
+    agent= analyzer,
+    context=[research_task]
+)
