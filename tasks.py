@@ -31,3 +31,21 @@ analyze_task = Task(
     agent= analyzer,
     context=[research_task]
 )
+
+email_task = Task(
+    description="""
+  Using the analysis (which includes references and links), craft a styled HTML email body.
+    Make it well-formatted: Use <b>bold</b> for titles, <ul><li> bullets for points, <a href='link'>hyperlinks</a> for sources.
+    Include sections: Summary, Key Takeaways, References.
+    Then call EmailTool with: 
+    - summary: the full HTML body
+    - recipients: a comma-separated list like 'ramzcorman@gmail.com,ginastone202@gmail.com,njei.private@gmail.com' (use EMAIL_USER and friends)
+    Return sending confirmation
+  
+  
+    """,
+    expected_output="Confirmation email sent to all recipients.",
+    agent=emailer,
+    context=[analyze_task],
+    output_task=True
+)
