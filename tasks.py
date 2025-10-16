@@ -16,3 +16,11 @@ llm = ChatOpenAI(
     api_key=openai_api_key,
     temperature=0.7
 )
+
+# Tasks
+research_task = Task(
+    description=" Search for the top 5 latest news items in tech, on system development like cloud, DevOps, web development with React and NextJS Include sources and dates.",
+    expected_output="A bullet-point list of 3 news items with titles, brief descriptions, sources, and links (e.g., - Title: X [Source](link)).",
+    agent=researcher,
+    async_execution=False
+)
