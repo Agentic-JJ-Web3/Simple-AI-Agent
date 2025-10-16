@@ -49,3 +49,10 @@ email_task = Task(
     context=[analyze_task],
     output_task=True
 )
+
+tech_crew= Crew(
+    agents=[researcher,analyzer,emailer],
+    tasks= [research_task,analyze_task, email_task],
+    process= Process.sequential,
+    llm=llm
+)
