@@ -43,6 +43,18 @@ class EmailTool(BaseTool):
         """
         msg.attach(MIMEText(html_body, 'html'))
 
+        try:
+            server = smtplib.SMTP('smtp.gmail.com', 587)
+            server.starttls()
+            server.login(os.getenv('EMAIL_USER'), os.GETENV('EMAIL_PASS'),recipient_list,text)
+            server.quit()
+            return f"Email sent successfully to {',' .join(recipient_list)}"
+        except Exception as e:
+            return f"Error sending email: {str(e)}"
+
+
+        
+
     
 
     
