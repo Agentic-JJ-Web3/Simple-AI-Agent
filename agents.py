@@ -23,4 +23,13 @@ analyzer = Agent(
     allow_delegation=False
 )
 
+# Emailer: Sends the update
+emailer = Agent(
+    role="Update Sender",
+    goal="Format the verified summary into a friendly email and send it to the user.",
+    backstory="You're the communicator who keeps things clear and actionable",
+    tools=[EmailTool()],
+    verbose=True,
+allow_delegation=False
+),
 
